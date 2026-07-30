@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal-900: #1a1a1a;
+  --color-charcoal-800: #2d2d2d;
+  --color-amber-400: #d4a574;
+  --color-amber-500: #c7904b;
+  --color-amber-600: #a8732e;
+  --color-timber: #5c3a21;
+  --color-cream: #f5f0e8;
+}
+
+@layer base {
+  html,
+  body {
+    @apply bg-charcoal-900 text-cream antialiased;
+    scroll-behavior: smooth;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2d2d2d #1a1a1a;
+  }
+}
+
+@layer utilities {
+  .text-shadow-glow {
+    text-shadow: 0 0 40px rgba(199, 144, 75, 0.3);
+  }
+
+  .bg-hero-pattern {
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(199, 144, 75, 0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 50% at 20% 80%, rgba(199, 144, 75, 0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 80% 20%, rgba(212, 165, 116, 0.05) 0%, transparent 60%),
+      linear-gradient(180deg, #1a1a1a 0%, #161412 50%, #1a1a1a 100%);
+  }
+
+  .bg-card {
+    background: linear-gradient(135deg, #2d2d2d 0%, #252525 100%);
+  }
+
+  .border-amber-glow {
+    border-color: rgba(199, 144, 75, 0.25);
+  }
+
+  .border-amber-glow:hover {
+    border-color: rgba(199, 144, 75, 0.5);
+  }
+}
+
+/* Chat widget animations */
+@keyframes chat-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes chat-fade-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(199, 144, 75, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(199, 144, 75, 0);
+  }
+}
+
+@keyframes typing-dot {
+  0%, 60%, 100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes scroll-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+.animate-chat-slide-up {
+  animation: chat-slide-up 0.3s ease-out forwards;
+}
+
+.animate-chat-fade-out {
+  animation: chat-fade-out 0.2s ease-in forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s infinite;
+}
+
+.animate-scroll-bounce {
+  animation: scroll-bounce 2s ease-in-out infinite;
+}
+
+.typing-dot:nth-child(1) { animation: typing-dot 1.4s infinite 0s; }
+.typing-dot:nth-child(2) { animation: typing-dot 1.4s infinite 0.2s; }
+.typing-dot:nth-child(3) { animation: typing-dot 1.4s infinite 0.4s; }
